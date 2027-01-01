@@ -200,6 +200,8 @@ export LDFLAGS="%{rpmldflags}"
 	%{?with_samurai:-DNinja_EXECUTABLE:FILEPATH=/usr/bin/samu} \
 	-DQT_BUILD_EXAMPLES=OFF \
 	-DQT_DISABLE_RPATH=TRUE \
+	-DQT_NO_FEATURE_AUTO_RESET=ON \
+	-DQT_GENERATE_SBOM:BOOL=OFF \
 	-DQT_FEATURE_jasper=ON \
 	-DQT_FEATURE_mng=ON \
 	-DQT_FEATURE_system_jpeg=ON \
@@ -207,8 +209,7 @@ export LDFLAGS="%{rpmldflags}"
 	-DQT_FEATURE_system_webp=ON \
 	-DQT_FEATURE_system_zlib=ON \
 	-DQT_FEATURE_tiff=ON \
-	-DQT_FEATURE_webp=ON \
-	-DQT_GENERATE_SBOM:BOOL=OFF
+	-DQT_FEATURE_webp=ON
 
 %{__cmake} --build build --verbose %{_smp_mflags}
 
